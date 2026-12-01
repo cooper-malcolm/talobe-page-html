@@ -1,0 +1,325 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    background-color: #fff7fc;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADERS
+   ========================= */
+
+h1,
+h2,
+h3,
+h4 {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    text-shadow: 1px 1px 2px #cccccc;
+    letter-spacing: 0.05em;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.2rem;
+}
+
+/* =========================
+   LINKS
+   ========================= */
+
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   NAVIGATION
+   ========================= */
+
+nav li a {
+    line-height: 2;
+    letter-spacing: 0.03em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    font-variant: normal;
+    font-style: normal;
+    text-shadow: 1px 1px 2px #aaaaaa;
+}
+
+nav li a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.btn {
+    font-size: 1rem;
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+#hero {
+    text-align: center;
+}
+
+/* =========================
+   GUIDE
+   ========================= */
+
+#guide p,
+#guide h2 {
+    text-align: center;
+}
+
+#guide p {
+    font-size: 1rem;
+}
+
+/* =========================
+   ABOUT
+   ========================= */
+
+#about li {
+    list-style-type: none;
+}
+
+#about {
+    font-size: 1rem;
+}
+
+#about i {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+#about li {
+    font-weight: normal;
+}
+
+/* =========================
+   INFORMATION
+   ========================= */
+
+#info p {
+    font-size: 1rem;
+}
+
+#info i {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-variant: small-caps;
+    text-shadow: 1px 1px 2px #cccccc;
+}
+
+#info h2 {
+    font-size: 2rem;
+}
+
+/* =========================
+   BANNER BUTTONS
+   ========================= */
+
+#btn-banner {
+    text-align: center;
+    font-variant: small-caps;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #cccccc;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    text-align: center;
+    font-weight: normal;
+    font-variant: normal;
+    text-shadow: 1px 1px 2px #cccccc;
+    font-size: 0.85rem;
+}
+
+footer i {
+    font-size: 1.5rem;
+}
+
+/* =========================
+   EXTRA DESIGN
+   ========================= */
+
+header {
+    text-align: center;
+}
+
+section {
+    padding: 20px;
+}
+
+p {
+    font-size: 1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    text-align: center;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+/* =========================
+   ACTIVE NAV LINK
+   ========================= */
+
+nav li.active a {
+    color: #7454a8;
+    text-decoration: underline;
+}
+
+/* =========================
+   GALLERY PAGE
+   ========================= */
+
+#galleryPage {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#galleryPage h1 {
+    color: #7454a8;
+}
+
+/* Grid: 4 columns x 3 rows = 12 images, no gaps at the bottom */
+.img-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+/* Each image box holds the picture and its hover overlay */
+.img-box {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    border: 4px solid #ffffff;
+    border-radius: 12px;
+    box-shadow: 1px 2px 6px #cccccc;
+}
+
+.img-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Overlay covers the image and is hidden until hover/focus */
+.overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background-color: rgba(116, 84, 168, 0.85);
+    color: #ffffff;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.img-box:hover .overlay,
+.img-box:focus-within .overlay {
+    opacity: 1;
+}
+
+.img-box:hover img {
+    transform: scale(1.1);
+}
+
+.details .title {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+}
+
+.details .text {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Keep the grid even: 12 images divide evenly by 4, 3 and 2 */
+@media (max-width: 900px) {
+    .img-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .img-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .img-box {
+        height: 180px;
+    }
+}
+
+/* =========================
+   BREEDS TABLE
+   ========================= */
+
+table {
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px 16px;
+    border: 1px solid #cccccc;
+}
+
+th {
+    background-color: #7454a8;
+    color: #ffffff;
+}
+
+/* =========================
+   CONTACT FORM
+   ========================= */
+
+form {
+    text-align: center;
+}
